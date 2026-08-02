@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Platform Satya — Unified Governance & Administration Console</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header>
+    <div class="brand">
+      <div class="brand-icon">S</div>
+      <div>
+        <div class="brand-title">Platform Satya</div>
+        <div class="brand-subtitle">Digital Governance & Administrasi Desa Terpadu</div>
+      </div>
+    </div>
+
+    <nav class="nav-menu">
+      <button class="nav-btn active" onclick="switchTab('dashboard')">📊 Dashboard</button>
+      <button class="nav-btn" onclick="switchTab('event-gate')">🎟️ Event & Gate Scanner</button>
+      <button class="nav-btn" onclick="switchTab('ai-copilot')">🤖 Satya AI Studio</button>
+      <button class="nav-btn" onclick="switchTab('village-admin')">🏛️ Administrasi Desa</button>
+      <button class="nav-btn" onclick="switchTab('governance')">🛡️ Governance & Tenants</button>
+    </nav>
+
+    <div class="header-actions">
+      <select id="tenantSelect" onchange="changeTenant(this.value)" style="padding: 0.4rem 0.8rem; border-radius: 20px; font-size: 0.8rem;">
+        <option value="tenant-sukamaju">Desa Sukamaju (Pro Plan)</option>
+        <option value="tenant-harapan">Desa Harapan (Enterprise Plan)</option>
+        <option value="tenant-mandiri">Desa Mandiri (Basic Plan)</option>
+      </select>
+      <button class="theme-btn" onclick="toggleTheme()" title="Switch Theme">🌙</button>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main>
+
+    <!-- Tab 1: Dashboard Overview -->
+    <section id="tab-dashboard" class="page-tab active">
+      <div class="grid-stats">
+        <div class="card">
+          <div class="stat-header">
+            <span>Total Attendees Checked-in</span>
+            <div class="stat-icon" style="background: rgba(99,102,241,0.2); color: #6366f1;">🎫</div>
+          </div>
+          <div class="stat-value" id="statCheckinCount">1,482</div>
+          <div class="stat-sub">▲ 12% dari target event desa</div>
+        </div>
+
+        <div class="card">
+          <div class="stat-header">
+            <span>AI Token Quota Usage</span>
+            <div class="stat-icon" style="background: rgba(6,182,212,0.2); color: #06b6d4;">⚡</div>
+          </div>
+          <div class="stat-value" id="statAIToken">42,500 / 100k</div>
+          <div class="stat-sub" style="color: #06b6d4;">● Active Satya AI Co-Pilot</div>
+        </div>
+
+        <div class="card">
+          <div class="stat-header">
+            <span>Stunting Monitor (Posyandu)</span>
+            <div class="stat-icon" style="background: rgba(16,185,129,0.2); color: #10b981;">👶</div>
+          </div>
+          <div class="stat-value" id="statStuntingCount">124 Balita</div>
+          <div class="stat-sub">✓ 94% Normal Height Z-Score</div>
+        </div>
+
+        <div class="card">
+          <div class="stat-header">
+            <span>Aset Desa Terdaftar</span>
+            <div class="stat-icon" style="background: rgba(245,158,11,0.2); color: #f59e0b;">🏛️</div>
+          </div>
+          <div class="stat-value" id="statAssetCount">382 Unit</div>
+          <div class="stat-sub" style="color: #f59e0b;">Permendagri Compliance 100%</div>
+        </div>
+      </div>
+
+      <div class="grid-2col">
+        <div class="card">
+          <h3>📊 Live Gate Occupancy & Scanner Traffic</h3>
+          <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.4rem; margin-bottom: 1rem;">
+            Real-time Check-in Traffic Gate Operator Pintu Masuk
+          </p>
+          <div style="height: 180px; background: rgba(15,23,42,0.5); border-radius: 12px; display: flex; align-items: flex-end; gap: 1rem; padding: 1rem; border: 1px solid var(--bg-card-border);">
+            <div style="height: 40%; flex: 1; background: var(--accent-primary); border-radius: 6px;" title="08:00"></div>
+            <div style="height: 65%; flex: 1; background: var(--accent-primary); border-radius: 6px;" title="09:00"></div>
+            <div style="height: 90%; flex: 1; background: var(--accent-cyan); border-radius: 6px;" title="10:00 (Peak)"></div>
+            <div style="height: 75%; flex: 1; background: var(--accent-primary); border-radius: 6px;" title="11:00"></div>
+            <div style="height: 50%; flex: 1; background: var(--accent-primary); border-radius: 6px;" title="12:00"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>⚡ Quick Actions & Audit Trail</h3>
+          <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.4rem; margin-bottom: 1rem;">
+            Aktivitas Terakhir Sistem & SPBE Governance Logs
+          </p>
+          <ul style="list-style: none; font-size: 0.85rem;">
+            <li style="padding: 0.6rem 0; border-bottom: 1px solid var(--bg-card-border); display: flex; justify-content: space-between;">
+              <span>[AI Writer] Artikel berita desa berhasil dibuat (500 tokens)</span>
+              <span class="badge badge-success">08:42</span>
+            </li>
+            <li style="padding: 0.6rem 0; border-bottom: 1px solid var(--bg-card-border); display: flex; justify-content: space-between;">
+              <span>[Gate Scan] QR Ticket #TCK-9982 Checked-in (Gate 1)</span>
+              <span class="badge badge-success">08:40</span>
+            </li>
+            <li style="padding: 0.6rem 0; border-bottom: 1px solid var(--bg-card-border); display: flex; justify-content: space-between;">
+              <span>[Posyandu] Analisis Stunting Balita NIK 3201... (Status Normal)</span>
+              <span class="badge badge-success">08:35</span>
+            </li>
+            <li style="padding: 0.6rem 0; display: flex; justify-content: space-between;">
+              <span>[Aset Desa] Registrasi Kendaraan Ambulans (Kode Permendagri)</span>
+              <span class="badge badge-success">08:15</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 2: Event & Gate Scanner -->
+    <section id="tab-event-gate" class="page-tab">
+      <div class="grid-2col">
+        <div class="card">
+          <h3>🎟️ Scanner Engine & Verifikasi Check-in</h3>
+          <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.2rem;">
+            Simulator Pemindaian QR Code HMAC SHA256 & Aturan Anti-Passback
+          </p>
+
+          <form onsubmit="handleCheckin(event)">
+            <div class="form-group">
+              <label>Pilih Event Aktif</label>
+              <select id="scanEventId">
+                <option value="evt-bimtek-2026">Bimtek Administrasi Desa 2026</option>
+                <option value="evt-musrenbang">Musrenbangdes T.A 2026</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Nomor Tiket / Payload QR Signature</label>
+              <input type="text" id="scanTicketId" value="TCK-9982-HMAC-SECURE-SIG" placeholder="Masukkan HMAC QR Ticket Code...">
+            </div>
+
+            <button type="submit" class="btn-primary">Verifikasi Check-in Tiket</button>
+          </form>
+
+          <div id="checkinResultOutput" class="output-box" style="display: none;"></div>
+        </div>
+
+        <div class="card">
+          <h3>⚙️ Live Check-in Monitor</h3>
+          <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1rem;">
+            Status Tiket Terverifikasi & Log Pintu Masuk
+          </p>
+          <div id="checkinHistoryLog" style="display: flex; flex-direction: column; gap: 0.6rem;">
+            <div style="background: rgba(15,23,42,0.6); padding: 0.75rem; border-radius: 8px; border-left: 4px solid var(--accent-emerald);">
+              <div style="font-weight: 700; font-size: 0.85rem;">Tiket #TCK-9982 (Budi Santoso)</div>
+              <div style="font-size: 0.75rem; color: var(--text-muted);">Gate 1 • Valid HMAC Signature • Anti-Passback Verified</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Satya AI Studio -->
+    <section id="tab-ai-copilot" class="page-tab">
+      <div class="grid-2col">
+        <div class="card">
+          <h3>🤖 Satya Writer AI — Berita Desa 5W+1H</h3>
+          <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.2rem;">
+            Generator Artikel Otomatis Berbasis 5W+1H (Pemotongan 500 Token AI)
+          </p>
+
+          <form onsubmit="handleGenerateArticle(event)">
+            <div class="form-group">
+              <label>Judul Kegiatan / Peristiwa</label>
+              <input type="text" id="aiTopic" value="Penyaluran BLT Dana Desa Tahap I 2026">
+            </div>
+
+            <div class="form-group">
+              <label>Poin-Poin Berita Utama (Bullet Points)</label>
+              <textarea id="aiKeyPoints" rows="4">
+- Bertempat di Balai Desa Sukamaju
+- Dihadiri oleh Kepala Desa dan Camat
+- Menyasar 150 Keluarga Penerima Manfaat (KPM)
+- Total dana disalurkan Rp 45.000.000
+              </textarea>
+            </div>
+
+            <button type="submit" class="btn-primary">Hasilkan Artikel 5W+1H dengan AI</button>
+          </form>
+
+          <div id="aiArticleOutput" class="output-box" style="display: none;"></div>
+        </div>
+
+        <div class="card">
+          <h3>🖼️ Satya Media AI & SEO Metadata Studio</h3>
+          <form onsubmit="handleGenerateSEO(event)" style="margin-bottom: 1.5rem;">
+            <div class="form-group">
+              <label>Topik Halaman / SEO Target</label>
+              <input type="text" id="seoTopic" value="Pelayanan Kartu Keluarga & KTP Desa Sukamaju">
+            </div>
+            <button type="submit" class="btn-primary" style="background: linear-gradient(135deg, var(--accent-cyan), var(--accent-emerald));">
+              Generate Meta Title, Description & OpenGraph Tags
+            </button>
+          </form>
+
+          <div id="seoResultOutput" class="output-box" style="display: none;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 4: Administrasi Desa -->
+    <section id="tab-village-admin" class="page-tab">
+      <div class="grid-2col">
+        <div class="card">
+          <h3>👶 Tracker Posyandu & Risk Calculator Stunting (WHO Z-Score)</h3>
+          <form onsubmit="handleCalculateStunting(event)">
+            <div class="form-group">
+              <label>NIK Balita</label>
+              <input type="text" id="posyanduNIK" value="3201012345670001">
+            </div>
+
+            <div class="form-group">
+              <label>Nama Balita</label>
+              <input type="text" id="posyanduName" value="Budi Kencana">
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+              <div class="form-group">
+                <label>Tinggi Badan (cm)</label>
+                <input type="number" step="0.1" id="posyanduHeight" value="75.0">
+              </div>
+              <div class="form-group">
+                <label>Berat Badan (kg)</label>
+                <input type="number" step="0.1" id="posyanduWeight" value="9.5">
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary">Hitung Z-Score & Status Stunting</button>
+          </form>
+
+          <div id="stuntingResultOutput" class="output-box" style="display: none;"></div>
+        </div>
+
+        <div class="card">
+          <h3>🏛️ Registrasi Inventaris Aset Desa (Permendagri)</h3>
+          <form onsubmit="handleRecordAsset(event)">
+            <div class="form-group">
+              <label>Nama Aset Desa</label>
+              <input type="text" id="assetName" value="Ambulans Desa Sukamaju">
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+              <div class="form-group">
+                <label>Kode Aset</label>
+                <input type="text" id="assetCode" value="AST-001-2026">
+              </div>
+              <div class="form-group">
+                <label>Kode Permendagri</label>
+                <input type="text" id="assetPermendagri" value="1.3.1.01">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Nilai Perolehan (Rp)</label>
+              <input type="number" id="assetCost" value="250000000">
+            </div>
+
+            <button type="submit" class="btn-primary" style="background: linear-gradient(135deg, var(--accent-amber), var(--accent-rose));">
+              Daftarkan Aset & Generate HMAC QR Tag
+            </button>
+          </form>
+
+          <div id="assetResultOutput" class="output-box" style="display: none;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 5: Governance & Tenants -->
+    <section id="tab-governance" class="page-tab">
+      <div class="card">
+        <h3>🛡️ SaaS Feature Flags & JSONB Schema Governance</h3>
+        <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1rem;">
+          Manajemen Hak Akses Fitur Multi-Tenant & SPBE Governance Engine
+        </p>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem;">
+          <div style="background: rgba(15,23,42,0.6); padding: 1rem; border-radius: 12px; border: 1px solid var(--bg-card-border);">
+            <div style="font-weight: 700; margin-bottom: 0.5rem;">Feature Flag: Satya Writer AI</div>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span class="badge badge-success">ACTIVE</span>
+              <button style="padding: 0.3rem 0.8rem; border-radius: 6px; background: var(--bg-card); color: var(--text-main); border: 1px solid var(--bg-card-border);">Toggle</button>
+            </div>
+          </div>
+
+          <div style="background: rgba(15,23,42,0.6); padding: 1rem; border-radius: 12px; border: 1px solid var(--bg-card-border);">
+            <div style="font-weight: 700; margin-bottom: 0.5rem;">Feature Flag: Posyandu Stunting</div>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span class="badge badge-success">ACTIVE</span>
+              <button style="padding: 0.3rem 0.8rem; border-radius: 6px; background: var(--bg-card); color: var(--text-main); border: 1px solid var(--bg-card-border);">Toggle</button>
+            </div>
+          </div>
+
+          <div style="background: rgba(15,23,42,0.6); padding: 1rem; border-radius: 12px; border: 1px solid var(--bg-card-border);">
+            <div style="font-weight: 700; margin-bottom: 0.5rem;">Feature Flag: Disaster SOS Alert</div>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span class="badge badge-success">ACTIVE</span>
+              <button style="padding: 0.3rem 0.8rem; border-radius: 6px; background: var(--bg-card); color: var(--text-main); border: 1px solid var(--bg-card-border);">Toggle</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    Platform Satya v1.0.0 — Unified Digital Governance & Village Administration Suite © 2026. All rights reserved.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
