@@ -1,0 +1,9 @@
+{
+  "entries": [
+    { "path": "skills/ecc/skills" },
+    { "path": "skills/caveman/skills" },
+    { "path": "skills/gptcache" },
+    { "path": "skills/drawdb" },
+    { "path": "skills/goose" }
+  ]
+}

@@ -1,0 +1,38 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Build & Binaries
+backend/satya-api
+backend/dist/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# Environment & Local Secrets
+.env
+.env.local
+*.secret
+*.pem
+
+# IDE & Editor files
+.idea/
+.vscode/
+*.swp
+*~
+
+# Dependencies & Sub-repositories Git
+.agents/skills/ecc/.git
+.agents/skills/caveman/.git
+.agents/skills/gptcache/.git
+.agents/skills/wilayah/.git
+.agents/skills/drawdb/.git
+.agents/skills/goose/.git
+
+# Temporary Scratch Files
+scratch/
