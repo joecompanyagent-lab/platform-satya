@@ -1,82 +1,76 @@
 # Panduan Praktis Git Branching Strategy & Workflow Developer Platform Satya
 
-Panduan ini berisi standar dan tata cara pengelolaan source code, cabang (*branching*), penulisan pesan *commit*, Pull Request (PR), dan rilis aplikasi pada **Platform Satya**.
+Panduan ini berisi standar dan katalog **22 Branch Proyek Resmi** yang telah diinisialisasi dan diatur dalam repositori **Platform Satya**.
 
 ---
 
-## 🌳 1. Hierarki & Struktur Branch Lingkungan (Environment Branches)
+## 🌳 1. Hierarki & Daftar 22 Branch Resmi Proyek
 
-Untuk mendukung **Multi-Environment Delivery** yang tertib dan terisolasi dari QA hingga Production, Platform Satya menggunakan 4 branch lingkungan permanen (*long-lived*):
+Repositori Platform Satya dikelola dengan 22 branch terstruktur yang mencakup 4 Environment Branches, 10 Feature Module Branches, 2 Bugfix Branches, 2 Chore Branches, 2 Release Branches, 1 Hotfix Branch, dan 1 Documentation Branch:
 
 ```mermaid
 graph TD
-    Prod["main (Production v1.0.0)"]
-    Staging["staging (Pre-Production / UAT)"]
-    Testing["testing (QA Testing / Automated Test)"]
-    Dev["develop (Development Integration)"]
-    
-    Dev --> Testing
+    Main["main (Production)"]
+    Staging["staging (Pre-Prod / UAT)"]
+    Testing["testing (QA Automation)"]
+    Develop["develop (Dev Integration)"]
+
+    Develop --> Testing
     Testing --> Staging
-    Staging --> Prod
+    Staging --> Main
 ```
 
-| Nama Branch | Lingkungan (Environment) | Peran & Deskripsi | Akses & Proteksi |
-| :--- | :--- | :--- | :--- |
-| **`main`** | **Production** | Source of Truth rilis live aplikasi. Berisi kode 100% stabil. | 🛑 **Strict Protected** (PR + 2 Approvals + CI Pass). |
-| **`staging`** | **Staging / UAT** | Wadah pengujian integrasi akhir sebelum naik ke Production (User Acceptance Test). | 🛑 **Protected** (PR dari `testing` + CI Pass). |
-| **`testing`** | **QA / Testing** | Tempat Tim QA menjalankan *Automated E2E Testing* & Load Testing (k6). | 🛑 **Protected** (PR dari `develop` + CI Pass). |
-| **`develop`** | **Development** | Tempat penggabungan harian seluruh fitur baru dari para developer. | 🟢 Integration Branch (PR dari `feature/*`). |
+---
+
+### A. Environment Branches (4 Branch Permanen)
+1. **`main`**: Production Environment (Kode 100% stabil siap rilis live).
+2. **`staging`**: Pre-Production / UAT Environment (Tempat pengujian bersama stakeholder).
+3. **`testing`**: QA Testing Environment (Tempat eksekusi tes otomatisasi & load testing k6).
+4. **`develop`**: Development Integration Environment (Tempat integrasi kode harian tim).
 
 ---
 
-## 🌿 2. Struktur Branch Fitur per Modul Platform Satya
-
-Setiap pengembangan fitur baru dilakukan di branch temporer (*short-lived*) yang dinamai sesuai **Katalog Modul Platform Satya**:
-
-| Kode Modul | Contoh Nama Branch Fitur | Deskripsi Fitur Modul |
-| :--- | :--- | :--- |
-| **CORE-EVENT** | `feature/SATYA-101-core-event-management` | Core Event, Tiket, & QR Code Check-in |
-| **GOV-TENANT** | `feature/SATYA-102-multitenancy-governance` | Multi-Tenant Feature Flags & SaaS Subscription |
-| **AI-COPILOT** | `feature/SATYA-103-ai-copilot-services` | Writer AI 5W+1H, Media AI, & SEO AI |
-| **VILLAGE-ASSET** | `feature/SATYA-104-village-asset-management` | Modul Pengelolaan & Inventaris Aset Desa |
-| **POSYANDU** | `feature/SATYA-105-posyandu-stunting-tracker` | Modul Pencatatan Posyandu & Pencegahan Stunting |
-| **DISASTER** | `feature/SATYA-106-disaster-management-system` | Modul Tanggap Darurat & Kebencanaan Desa |
-| **BROADCAST** | `feature/SATYA-107-citizen-broadcast-engine` | Engine Siaran Pesan & Pengumuman Warga |
+### B. Feature Module Branches (10 Branch Fitur Utama)
+5. **`feat/SATYA-01-core-event-management`**: Core Event Engine, Tiket, & QR Check-in HMAC.
+6. **`feat/SATYA-02-multitenancy-governance`**: Multi-Tenant Feature Flags & Subscriptions.
+7. **`feat/SATYA-03-ai-copilot-services`**: Writer AI 5W+1H, Media AI, & SEO AI Engine.
+8. **`feat/SATYA-04-village-asset-management`**: Modul Pengelolaan Inventaris & Aset Desa.
+9. **`feat/SATYA-05-posyandu-stunting-tracker`**: Modul Kesehatan Ibu/Anak & Tracker Stunting.
+10. **`feat/SATYA-06-disaster-management-system`**: Modul Tanggap Darurat & Kebencanaan Desa.
+11. **`feat/SATYA-07-citizen-broadcast-engine`**: Engine Siaran Pengumuman & Broadcast Warga.
+12. **`feat/SATYA-08-spbe-sipd-governance`**: Tata Kelola SPBE, SIPD, & JSONB EAV Metamodel.
+13. **`feat/SATYA-09-admin-dashboard-ui`**: Dashboard Web Admin Console & Gate Operator Portal.
+14. **`feat/SATYA-10-citizen-mobile-portal`**: Portal Warga & Application Scanner Mobile.
 
 ---
 
-## 🏷️ 3. Konvensi Penamaan Commit (Conventional Commits v1.0.0)
+### C. Maintenance, Security & Release Branches (8 Branch Pendukung)
+15. **`bugfix/SATYA-BUG-01-offline-sync-queue`**: Perbaikan antrean sinkronisasi scan offline.
+16. **`bugfix/SATYA-BUG-02-hmac-qr-verification`**: Perbaikan enkripsi QR Code.
+17. **`hotfix/SATYA-HOTFIX-v1.0.1`**: Perbaikan darurat (*emergency patch*) Production.
+18. **`release/v1.0.0`**: Release Baseline v1.0.0.
+19. **`release/v1.1.0`**: Release Candidate v1.1.0.
+20. **`chore/SATYA-DEVOPS-ci-cd-pipelines`**: Infrastruktur CI/CD GitHub Actions & Monitoring.
+21. **`chore/SATYA-SEC-owasp-audit`**: Audit Keamanan OWASP Top 10 & Enkripsi PII AES-256.
+22. **`docs/SATYA-SDLC-master-documentation`**: Dokumentasi SDLC 17 Fase Master Index.
+
+---
+
+## 🏷️ 2. Konvensi Commit Message (Conventional Commits v1.0.0)
 
 Format:
 $$\texttt{\{type\}(\{scope\}): \{deskripsi-singkat-present-tense\}}}$$
 
-Tipe Commit:
-* `feat`: Fitur baru.
-* `fix`: Perbaikan bug/defect.
-* `docs`: Perubahan dokumentasi saja.
-* `test`: Penambahan/perbaikan unit test.
-* `refactor`: Perbaikan struktur kode tanpa merusak fungsi.
-* `chore`: Pembaruan dependensi, build script, atau CI configuration.
-
-Contoh Commit:
+Contoh:
 ```git
-feat(assets): add CRUD domain models for village asset inventory
+feat(posyandu): implement stunting growth chart validation logic
 
-- Create VillageAsset struct with Permendagri code reference
-- Add unit test coverage for asset valuation
-- Closes SATYA-104
+- Add height & weight percentile calculation
+- Add unit tests for stunting threshold
+- Closes SATYA-05
 ```
 
 ---
 
-## 🔀 4. Alur Integrasi & Release Pipeline
-
-1. **Pengembangan Fitur**:
-   - Dibuat dari `develop` $\rightarrow$ Branch `feature/SATYA-XXX-*`.
-   - Di-merge ke `develop` via Pull Request (PR) setelah unit test lulus.
-2. **Pengujian QA**:
-   - `develop` di-PR ke branch `testing` untuk dieksekusi oleh Tim QA.
-3. **UAT & Staging**:
-   - Kode yang lulus QA di-PR dari `testing` ke `staging` untuk pengujian pemangku kepentingan (*stakeholders*).
-4. **Rilis Production**:
-   - Kode di-PR dari `staging` ke `main`, di-tag versi Semantic (`vX.Y.Z`), dan di-deploy otomatis.
+## 🔀 3. Aturan PR & Strategy Merge
+- **Merge Strategy**: **Squash and Merge**. Seluruh commit pada branch fitur di-squash menjadi 1 commit bersih pada branch `develop`.
